@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Hegde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1F4F3;
+    --surface: #FBFCFB;
+    --ink: #151A1D;
+    --muted: #5B6670;
+    --line: rgba(21,26,29,0.14);
+    --line-strong: rgba(21,26,29,0.28);
+    --steel: #35588C;
+    --steel-soft: #C6D3E5;
+    --signal: #1C9C8B;
+    --signal-soft: #BFE7DF;
+    --on-accent: #FAFBFA;
+    --font-display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+    --font-body: "IBM Plex Sans", -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #10141A;
+      --surface: #161C23;
+      --ink: #E8ECEC;
+      --muted: #91A0AA;
+      --line: rgba(232,236,236,0.16);
+      --line-strong: rgba(232,236,236,0.3);
+      --steel: #7AA3DE;
+      --steel-soft: rgba(122,163,222,0.16);
+      --signal: #4FD0BD;
+      --signal-soft: rgba(79,208,189,0.14);
+      --on-accent: #0E1115;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10141A;
+    --surface: #161C23;
+    --ink: #E8ECEC;
+    --muted: #91A0AA;
+    --line: rgba(232,236,236,0.16);
+    --line-strong: rgba(232,236,236,0.3);
+    --steel: #7AA3DE;
+    --steel-soft: rgba(122,163,222,0.16);
+    --signal: #4FD0BD;
+    --signal-soft: rgba(79,208,189,0.14);
+    --on-accent: #0E1115;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  a { color: var(--steel); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--steel); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .sheet-bg {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: center top;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow .idx { color: var(--steel); }
+  .eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+
+  section { padding: 108px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  section > .wrap > .eyebrow { margin-bottom: 34px; }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3.8vw, 38px);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: 64px; padding-bottom: 64px; position: relative; }
+  .hero-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 5.4vw, 56px);
+    line-height: 1.12;
+    margin-top: 28px;
+    max-width: 23ch;
+  }
+  .hero .sub {
+    margin-top: 24px;
+    max-width: 62ch;
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .contact-row {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--surface);
+  }
+  .pill:hover { border-color: var(--steel); color: var(--steel); }
+  .pill.accent { border-color: var(--signal); color: var(--signal); }
+  .pill.accent:hover { background: var(--signal-soft); }
+
+  /* ---------- Case studies ---------- */
+  .case-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .case-tag {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 3px; border: 1px solid; white-space: nowrap;
+  }
+  .case-tag.live { color: var(--signal); border-color: var(--signal); }
+  .case-tag.pattern { color: var(--muted); border-color: var(--line-strong); }
+
+  .case-dek { margin-top: 10px; max-width: 62ch; color: var(--muted); font-size: 16px; }
+
+  .case-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+  }
+  @media (max-width: 760px) { .case-grid { grid-template-columns: 1fr; } }
+
+  .case-block { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .case-col p, .case-col li { font-size: 15.5px; }
+  .case-col ul { margin: 6px 0 22px; padding-left: 20px; }
+  .case-col li { margin-bottom: 8px; }
+  .case-col li::marker { color: var(--steel); }
+  .case-col.intellia li::marker, .case-col.intellia .case-block { color: var(--steel); }
+  .case-col.clearflight li::marker, .case-col.clearflight .case-block { color: var(--signal); }
+
+  .outcome-strip {
+    margin-top: 4px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--steel);
+    border-radius: 2px;
+    font-size: 14.5px;
+  }
+  .clearflight .outcome-strip { border-left-color: var(--signal); }
+
+  figure { margin: 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .diagram-frame {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline-scroll { overflow-x: auto; margin-top: 36px; padding-bottom: 8px; }
+  .timeline-scroll svg { min-width: 1600px; }
+
+  /* ---------- How I work ---------- */
+  .how-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  @media (max-width: 760px) { .how-grid { grid-template-columns: 1fr; } }
+  .how-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 22px 20px; }
+  .how-card .num { font-family: var(--font-mono); font-size: 12px; color: var(--steel); }
+  .how-card h3 { font-size: 18px; margin-top: 10px; font-family: var(--font-body); font-weight: 600; }
+  .how-card p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- Work experience ---------- */
+  .job { margin-top: 34px; }
+  .job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .job-title { font-family: var(--font-body); font-weight: 600; font-size: 17px; }
+  .job-org { color: var(--muted); font-size: 14px; }
+  .job-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job ul { margin: 10px 0 0; padding-left: 20px; }
+  .job li { margin-bottom: 7px; font-size: 15px; }
+  .job li::marker { color: var(--line-strong); }
+  .job b { font-weight: 600; }
+
+  /* ---------- Academic ---------- */
+  .academic-note { font-size: 14px; color: var(--muted); max-width: 60ch; margin-top: 8px; }
+  .acad-block { margin-top: 36px; }
+  .acad-block h3 { font-family: var(--font-body); font-weight: 600; font-size: 17px; margin-bottom: 12px; }
+  .acad-block ol, .acad-block ul { margin: 0; padding-left: 20px; }
+  .acad-block li { font-size: 14.5px; margin-bottom: 9px; color: var(--ink); }
+  .acad-block li i { color: var(--muted); }
+  .placeholder { color: var(--muted); font-style: italic; }
+
+  footer { padding: 48px 0 70px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); }
+
+  /* ---------- Nav ---------- */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .topnav .brand {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .topnav .navlinks {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topnav .navlinks::-webkit-scrollbar { display: none; }
+  .topnav .navlinks a {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 8px 10px;
+    border-radius: 3px;
+  }
+  .topnav .navlinks a:hover { color: var(--ink); }
+  .topnav .navlinks a.active { color: var(--steel); background: var(--steel-soft); }
+  .topnav .navlinks a.active.signal { color: var(--signal); background: var(--signal-soft); }
+  .progress-track {
+    position: absolute;
+    left: 0; bottom: -1px;
+    height: 2px;
+    width: 100%;
+    background: transparent;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--steel), var(--signal));
+    transition: width 80ms linear;
+  }
+  @media (max-width: 600px) {
+    .topnav .brand { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <span class="brand">AH</span>
+    <div class="navlinks" id="navlinks">
+      <a href="#top" data-section="top">Home</a>
+      <a href="#case-intellia" data-section="case-intellia">Intellia</a>
+      <a href="#case-clearflight" data-section="case-clearflight">ClearFlight</a>
+      <a href="#timeline" data-section="timeline">Timeline</a>
+      <a href="#how-i-work" data-section="how-i-work">How I Work</a>
+      <a href="#work-experience" data-section="work-experience">Experience</a>
+      <a href="#academic" data-section="academic">Academic</a>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</nav>
+
+<header id="top" class="hero sheet-bg">
+  <div class="wrap">
+    <div class="hero-top">
+      <span>Aditya Hegde</span>
+      <span>Bengaluru, India</span>
+    </div>
+    <h1>Product manager who ships AI systems — from a PhD in guidance and control to production GenAI.</h1>
+    <p class="sub">10+ years across automotive, aerospace, and AI. Currently building regulatory-AI tools; previously took a GenAI SaaS product from requirements to production.</p>
+    <div class="contact-row">
+      <a class="pill" href="mailto:hegdem.aditya@gmail.com">hegdem.aditya@gmail.com</a>
+      <a class="pill" href="https://www.linkedin.com/in/dr-aditya-hegde" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill" href="https://github.com/aadih88" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill accent" href="https://clearflight-matrix.streamlit.app/" target="_blank" rel="noopener">ClearFlight — live app →</a>
+    </div>
+  </div>
+</header>
+
+<section id="case-intellia">
+  <div class="wrap">
+  <div class="eyebrow"><span class="idx">01</span><span>Case study</span></div>
+  <div class="case-head">
+    <h2 class="section-title">Intellia</h2>
+    <span class="case-tag pattern">Confidential engagement</span>
+  </div>
+  <p class="case-dek">A GenAI product for turning scattered market intelligence into answers analysts could trust — taken from requirements to production.</p>
+
+  <div class="case-grid">
+    <div class="case-col intellia">
+      <div class="case-block">The problem</div>
+      <p>Users needed one trustworthy answer that often lived across two different kinds of data — structured records and unstructured documents — and "trustworthy" had no agreed definition yet. Early feedback was "this feels off," with no way to say why.</p>
+
+      <div class="case-block">What I did</div>
+      <ul>
+        <li>Led delivery of an agentic retrieval system that routed each query to the right mix of data sources and search strategies, rather than forcing every question through one path.</li>
+        <li>Built a 189-question evaluation set — routing accuracy, fact/entity recall, LLM-as-judge — that turned "feels off" into a specific, fixable number, and turned stakeholder disagreements into resolvable technical ones.</li>
+        <li>Ran the cross-functional loop translating business requirements into architecture decisions.</li>
+      </ul>
+
+      <div class="outcome-strip">Shipped to production. Cut manual curation effort by 30% via automated tagging and summarization. The evaluation framework became the team's standing quality bar, not a one-off audit.</div>
+    </div>
+
+    <div class="diagram-frame">
+      <figure>
+        <svg viewBox="0 0 460 300" role="img" aria-label="Retrieval pipeline: a query enters a router, which sends it to structured retrieval, unstructured retrieval, or both; results merge and rank into an answer. An evaluation framework sits beside the pipeline, sampling both the router and the merged answer, and feeds flagged cases back into the router.">
+          <defs>
+            <marker id="arrI" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">
+
+            <!-- Query -->
+            <rect x="150" y="10" width="120" height="34" rx="3" fill="none" stroke="currentColor"/>
+            <text x="210" y="31" text-anchor="middle">query in</text>
+            <line x1="210" y1="44" x2="210" y2="68" stroke="currentColor" marker-end="url(#arrI)"/>
+
+            <!-- Router (the one highlighted step) -->
+            <rect x="140" y="68" width="140" height="38" rx="3" fill="var(--signal-soft)" stroke="var(--signal)"/>
+            <text x="210" y="91" text-anchor="middle" fill="var(--signal)" font-weight="500">router</text>
+
+            <!-- fan-out: router -> junction -> three sources -->
+            <line x1="210" y1="106" x2="210" y2="122" stroke="currentColor"/>
+            <circle cx="210" cy="122" r="2.5" fill="currentColor"/>
+            <line x1="210" y1="122" x2="90" y2="142" stroke="currentColor" marker-end="url(#arrI)"/>
+            <line x1="210" y1="122" x2="210" y2="142" stroke="currentColor" marker-end="url(#arrI)"/>
+            <line x1="210" y1="122" x2="330" y2="142" stroke="currentColor" marker-end="url(#arrI)"/>
+
+            <!-- Structured / both / unstructured -->
+            <rect x="20" y="142" width="140" height="40" rx="3" fill="none" stroke="currentColor"/>
+            <text x="90" y="160" text-anchor="middle">structured</text>
+            <text x="90" y="174" text-anchor="middle" fill="var(--muted)" font-size="9.5">records</text>
+
+            <rect x="170" y="142" width="80" height="40" rx="3" fill="none" stroke="currentColor" stroke-dasharray="2 3"/>
+            <text x="210" y="166" text-anchor="middle" fill="var(--muted)" font-size="9.5">both</text>
+
+            <rect x="260" y="142" width="140" height="40" rx="3" fill="none" stroke="currentColor"/>
+            <text x="330" y="160" text-anchor="middle">unstructured</text>
+            <text x="330" y="174" text-anchor="middle" fill="var(--muted)" font-size="9.5">documents</text>
+
+            <!-- fan-in: three sources -> junction -> merge -->
+            <line x1="90" y1="182" x2="210" y2="204" stroke="currentColor"/>
+            <line x1="210" y1="182" x2="210" y2="204" stroke="currentColor"/>
+            <line x1="330" y1="182" x2="210" y2="204" stroke="currentColor"/>
+            <circle cx="210" cy="204" r="2.5" fill="currentColor"/>
+            <line x1="210" y1="204" x2="210" y2="222" stroke="currentColor" marker-end="url(#arrI)"/>
+
+            <!-- Merge / rank -->
+            <rect x="140" y="222" width="140" height="38" rx="3" fill="none" stroke="currentColor"/>
+            <text x="210" y="245" text-anchor="middle">merge · rank</text>
+            <line x1="210" y1="260" x2="210" y2="278" stroke="currentColor" marker-end="url(#arrI)"/>
+
+            <!-- Answer -->
+            <text x="210" y="292" text-anchor="middle" font-weight="500">answer out</text>
+
+            <!-- Eval framework: samples router and merge, feeds back into router -->
+            <rect x="410" y="68" width="50" height="192" rx="3" fill="none" stroke="currentColor" stroke-dasharray="2 3"/>
+            <text x="435" y="156" text-anchor="middle">eval</text>
+            <text x="435" y="170" text-anchor="middle" font-size="9">189 Qs</text>
+
+            <line x1="280" y1="87" x2="410" y2="87" stroke="currentColor" marker-end="url(#arrI)"/>
+            <line x1="280" y1="241" x2="410" y2="241" stroke="currentColor" marker-end="url(#arrI)"/>
+
+            <polyline points="435,68 435,50 250,50 250,68" fill="none" stroke="currentColor" stroke-dasharray="3 3" marker-end="url(#arrI)"/>
+          </g>
+        </svg>
+      </figure>
+      <figcaption>The retrieval pipeline. The evaluation framework samples both the router and the merged answer, feeding flagged cases back into the router — the loop that replaced subjective QA.</figcaption>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="case-clearflight">
+  <div class="wrap">
+  <div class="eyebrow"><span class="idx">02</span><span>Case study</span></div>
+  <div class="case-head">
+    <h2 class="section-title">ClearFlight</h2>
+    <span class="case-tag live">Live app</span>
+  </div>
+  <p class="case-dek">An LLM tool that turns DGCA drone-certification clauses into a filterable traceability matrix. <a href="https://clearflight-matrix.streamlit.app/" target="_blank" rel="noopener">Open the live app →</a></p>
+
+  <div class="case-grid">
+    <div class="case-col clearflight">
+      <div class="case-block">The problem</div>
+      <p>Certification clauses are dense regulatory text. Engineers need to trace which requirement maps to which design element — get it wrong once and the cost is a failed audit, not a bug report.</p>
+
+      <div class="case-block">What I did</div>
+      <ul>
+        <li>Scoped the tool with a discovery interview with a UAV certification engineer, rather than guessing at the schema.</li>
+        <li>Built and deployed the LLM pipeline that extracts clauses into structured, filterable rows.</li>
+        <li>Reviewed all 17 rows against source text myself; 6 were flagged as wrong or ambiguous. Converted each failure into a schema constraint, a validator, or a prompt rule.</li>
+      </ul>
+
+      <div class="outcome-strip">Live, working app — anyone can open it and query the matrix directly.</div>
+      <p style="margin-top:16px; font-size:13.5px;"><a href="https://github.com/aadih88/clearflight-matrix" target="_blank" rel="noopener">View the repo on GitHub →</a></p>
+    </div>
+
+    <div class="diagram-frame">
+      <figure>
+        <svg viewBox="0 0 380 340" role="img" aria-label="ClearFlight loop: clause text goes through LLM extraction into a structured row, which a human reviews against the source; a pass goes to the matrix, a fail becomes a constraint, validator, or prompt rule that feeds back into extraction.">
+          <defs>
+            <marker id="arrC" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">
+
+            <rect x="110" y="10" width="160" height="36" rx="3" fill="none" stroke="currentColor"/>
+            <text x="190" y="32" text-anchor="middle">clause text</text>
+            <line x1="190" y1="46" x2="190" y2="66" stroke="currentColor" marker-end="url(#arrC)"/>
+
+            <rect x="100" y="68" width="180" height="38" rx="3" fill="var(--signal-soft)" stroke="var(--signal)"/>
+            <text x="190" y="91" text-anchor="middle" fill="var(--signal)" font-weight="500">LLM extraction</text>
+            <line x1="190" y1="106" x2="190" y2="126" stroke="currentColor" marker-end="url(#arrC)"/>
+
+            <rect x="110" y="128" width="160" height="36" rx="3" fill="none" stroke="currentColor"/>
+            <text x="190" y="150" text-anchor="middle">structured row</text>
+            <line x1="190" y1="164" x2="190" y2="184" stroke="currentColor" marker-end="url(#arrC)"/>
+
+            <!-- decision diamond -->
+            <polygon points="190,186 250,220 190,254 130,220" fill="none" stroke="currentColor"/>
+            <text x="190" y="216" text-anchor="middle" font-size="10">human review</text>
+            <text x="190" y="229" text-anchor="middle" font-size="9" fill="var(--muted)">vs. source</text>
+
+            <!-- pass -->
+            <line x1="250" y1="220" x2="265" y2="220" stroke="currentColor" marker-end="url(#arrC)"/>
+            <text x="312" y="195" text-anchor="middle" font-size="10">pass</text>
+            <rect x="265" y="203" width="95" height="34" rx="3" fill="none" stroke="currentColor"/>
+            <text x="312" y="224" text-anchor="middle">matrix</text>
+
+            <!-- fail -->
+            <line x1="190" y1="254" x2="190" y2="278" stroke="currentColor" marker-end="url(#arrC)"/>
+            <text x="225" y="270" text-anchor="start" font-size="10">fail — 6 of 17</text>
+            <rect x="90" y="280" width="200" height="44" rx="3" fill="none" stroke="currentColor"/>
+            <text x="190" y="298" text-anchor="middle" font-size="10">constraint · validator</text>
+            <text x="190" y="311" text-anchor="middle" font-size="10">or prompt rule</text>
+
+            <!-- loop back -->
+            <path d="M90,302 C 20,302 20,87 100,87" fill="none" stroke="currentColor" stroke-dasharray="3 3" marker-end="url(#arrC)"/>
+          </g>
+        </svg>
+      </figure>
+      <figcaption>The loop that hardened the pipeline: a failed row doesn't just get corrected once — it becomes a rule that extraction obeys from then on.</figcaption>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+  <div class="eyebrow"><span class="idx">03</span><span>Career timeline</span></div>
+  <h2 class="section-title">Mechanical systems to AI systems</h2>
+  <p class="case-dek" style="margin-top:14px;">Nine years of controls and GNC engineering, a PhD in multi-agent guidance, then product.</p>
+
+  <div class="timeline-scroll">
+    <svg viewBox="0 0 2030 300" role="img" aria-label="Career timeline from 2006 to present: BE in mechanical engineering, MS in mechanical engineering, Controls Engineer at Cummins with two patents, Senior Systems Integration Engineer at Cummins, PhD in aerospace engineering at IISc, Lead GNC Engineer at General Aeronautics, Associate in Decision Sciences at Datazymes, Senior Manager of Product Management at Datazymes building Intellia, and the ClearFlight regulatory tool — color shifts from steel blue in the early mechanical years to signal teal in the AI years.">
+      <defs>
+        <linearGradient id="tlgrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--steel)"/>
+          <stop offset="55%" stop-color="var(--steel)"/>
+          <stop offset="75%" stop-color="var(--signal)"/>
+          <stop offset="100%" stop-color="var(--signal)"/>
+        </linearGradient>
+      </defs>
+      <line x1="70" y1="150" x2="1990" y2="150" stroke="url(#tlgrad)" stroke-width="2"/>
+
+      <!-- node template: cx, color, year, title lines, org, outcome -->
+      <!-- 1: BE -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="110" cy="150" r="6" fill="var(--steel)"/>
+        <text x="110" y="114" text-anchor="middle" font-size="13" fill="var(--steel)">2006–10</text>
+        <text x="110" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">BE Mech. Eng.</text>
+        <text x="110" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Delhi University</text>
+        <text x="110" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">Formula Student, Silverstone</text>
+      </g>
+      <!-- 2: MS -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="340" cy="150" r="6" fill="var(--steel)"/>
+        <text x="340" y="114" text-anchor="middle" font-size="13" fill="var(--steel)">2010–12</text>
+        <text x="340" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">MS Mech. Eng.</text>
+        <text x="340" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Univ. of Michigan</text>
+        <text x="340" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">Roll-stability research</text>
+      </g>
+      <!-- 3: Controls Engineer -->
+      <g font-family="IBM Plex Mono, monospace">
+        <line x1="570" y1="150" x2="570" y2="58" stroke="var(--steel)" stroke-dasharray="2 2"/>
+        <polygon points="570,58 578,70 562,70" fill="none" stroke="var(--steel)"/>
+        <text x="570" y="50" text-anchor="middle" font-size="10" fill="var(--steel)">2 patents</text>
+        <circle cx="570" cy="150" r="6" fill="var(--steel)"/>
+        <text x="570" y="114" text-anchor="middle" font-size="13" fill="var(--steel)">2012–15</text>
+        <text x="570" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">Controls Engineer</text>
+        <text x="570" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Cummins</text>
+        <text x="570" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">DEF dosing strategy</text>
+      </g>
+      <!-- 4: SSIE -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="800" cy="150" r="6" fill="var(--steel)"/>
+        <text x="800" y="114" text-anchor="middle" font-size="13" fill="var(--steel)">2015–17</text>
+        <text x="800" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">Sr. Systems Integ.</text>
+        <text x="800" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Cummins</text>
+        <text x="800" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">−20% downtime</text>
+      </g>
+      <!-- 5: PhD -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="1030" cy="150" r="7" fill="var(--steel)"/>
+        <text x="1030" y="114" text-anchor="middle" font-size="13" fill="var(--steel)">2017–22</text>
+        <text x="1030" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">PhD Aerospace Eng.</text>
+        <text x="1030" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">IISc Bengaluru</text>
+        <text x="1030" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">Multi-agent UAV guidance</text>
+      </g>
+      <!-- 6: GNC -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="1260" cy="150" r="6" fill="var(--steel)"/>
+        <text x="1260" y="114" text-anchor="middle" font-size="13" fill="var(--steel)">2022–23</text>
+        <text x="1260" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">Lead GNC Engineer</text>
+        <text x="1260" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">General Aeronautics</text>
+        <text x="1260" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">DGCA certification, 11 eng.</text>
+      </g>
+      <!-- 7: Decision Sciences -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="1490" cy="150" r="6" fill="var(--signal)"/>
+        <text x="1490" y="114" text-anchor="middle" font-size="13" fill="var(--signal)">2024</text>
+        <text x="1490" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">Assoc., Decision Sci.</text>
+        <text x="1490" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Datazymes</text>
+        <text x="1490" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted)">HR automation tool</text>
+      </g>
+      <!-- 8: Sr Mgr PM / Intellia -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="1720" cy="150" r="7" fill="var(--signal)"/>
+        <text x="1720" y="114" text-anchor="middle" font-size="13" fill="var(--signal)">2024–26</text>
+        <text x="1720" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">Sr. Mgr, Product</text>
+        <text x="1720" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Datazymes</text>
+        <text x="1720" y="218" text-anchor="middle" font-size="10.5" fill="var(--signal)">↳ Intellia</text>
+      </g>
+      <!-- 9: ClearFlight -->
+      <g font-family="IBM Plex Mono, monospace">
+        <circle cx="1950" cy="150" r="7" fill="var(--signal)"/>
+        <text x="1950" y="114" text-anchor="middle" font-size="13" fill="var(--signal)">2026–</text>
+        <text x="1950" y="182" text-anchor="middle" font-size="13" font-weight="500" fill="currentColor">ClearFlight</text>
+        <text x="1950" y="201" text-anchor="middle" font-size="11" fill="var(--muted)">Independent</text>
+        <text x="1950" y="218" text-anchor="middle" font-size="10.5" fill="var(--signal)">Live app ↑</text>
+      </g>
+    </svg>
+  </div>
+  </div>
+</section>
+
+<section id="how-i-work">
+  <div class="wrap">
+  <div class="eyebrow"><span class="idx">04</span><span>How I work</span></div>
+  <h2 class="section-title">What carries across every project</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="num">01</div>
+      <h3>Measure quality before arguing about it</h3>
+      <p>Evaluation frameworks, not opinions, settle whether something is good enough — at Datazymes and at ClearFlight alike.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">02</div>
+      <h3>Scope with the person who'll feel it break</h3>
+      <p>A certification engineer for ClearFlight, cross-functional stakeholders for Intellia — the schema comes from a discovery conversation, not a guess.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">03</div>
+      <h3>Turn one failure into a system change</h3>
+      <p>Six flagged rows became validators; a "feels off" became a 189-question benchmark. The fix is never just the one instance.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="work-experience">
+  <div class="wrap">
+  <div class="eyebrow"><span class="idx">05</span><span>Work experience</span></div>
+  <h2 class="section-title">Experience</h2>
+
+  <div class="job" style="margin-top:40px;">
+    <div class="job-head">
+      <span class="job-title">Senior Manager, Product Management</span>
+      <span class="job-date">Apr 2024 – Jul 2026</span>
+    </div>
+    <div class="job-org">Datazymes Analytics Pvt. Ltd., Bengaluru, India</div>
+    <ul>
+      <li><b>Product delivery:</b> led the requirements-to-production launch of a GenAI market-intelligence SaaS for pharma — an agentic RAG system with hybrid retrieval (BM25 + vector) and multi-layer query routing across structured and unstructured data.</li>
+      <li><b>Quality and evaluation:</b> established a 189-question evaluation framework (routing accuracy, fact/entity recall, LLM-as-judge), replacing qualitative QA with a measurable baseline.</li>
+      <li><b>Outcome and execution:</b> reduced manual curation effort by 30% via automated AI tagging and summarization; ran cross-functional sprints translating business requirements into technical roadmaps.</li>
+      <li><b>Commercial and client work:</b> ran demos and requirement-gathering with 3–4 prospective clients; contributed to the pricing model for a competitive RFP, which we won.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">Associate, Decision Sciences</span>
+      <span class="job-date">Jan 2024 – Apr 2024</span>
+    </div>
+    <div class="job-org">Datazymes Analytics Pvt. Ltd., Bengaluru, India</div>
+    <ul>
+      <li><b>Internal optimization:</b> architected an HR automation tool reducing process latency from 2 days to 5 minutes; developed Streamlit dashboards for real-time resource tracking.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">Lead GNC Engineer</span>
+      <span class="job-date">Dec 2022 – Nov 2023</span>
+    </div>
+    <div class="job-org">General Aeronautics Pvt. Ltd., Bengaluru, India</div>
+    <ul>
+      <li><b>Systems leadership:</b> directed 11 engineers to architect flight control systems for autonomous drones; secured 100% DGCA Type Certification for two flagship product lines.</li>
+      <li><b>R&amp;D and ops:</b> led FMCW radar/LiDAR sensor selection and obstacle-avoidance algorithm development; migrated the team to standardized Bitbucket CI/CD with a monthly release cycle.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">Senior Systems Integration Engineer</span>
+      <span class="job-date">Mar 2015 – Jul 2017</span>
+    </div>
+    <div class="job-org">Cummins Inc., Indiana, USA</div>
+    <ul>
+      <li><b>Customer ROI:</b> defined and shipped a fault-handling architecture addressing vehicle downtime and warranty costs, reducing downtime by 20% and catching 100% of production-line installation failures.</li>
+      <li><b>SME and enablement:</b> served as OBD Subject Matter Expert; translated regulatory requirements into actionable standards, coaching engineers on compliance and system-integration processes.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">Controls Engineer</span>
+      <span class="job-date">Jul 2012 – Mar 2015</span>
+    </div>
+    <div class="job-org">Cummins Inc., Indiana, USA</div>
+    <ul>
+      <li><b>IP and quality:</b> defined and patented a unified DEF injection strategy across multi-dosing architectures (2 US patents); applied FMEAs and P-diagrams for the QSK95 engine series.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section id="academic">
+  <div class="wrap">
+  <div class="eyebrow"><span class="idx">06</span><span>Academic</span></div>
+  <h2 class="section-title">Publications, review, and teaching</h2>
+
+  <div class="acad-block">
+    <h3>Publications — Journals</h3>
+    <ol>
+      <li>A. Hegde and D. Ghose, "Collaborative Transportation with Multi-rotor UAVs Using Distributed and Non-smooth Control." <i>Submitted to a journal.</i></li>
+      <li>A. Hegde and A. Jain, "Synchronization and Balancing around Simple Closed Polar Curves with Bounded Trajectories and Control Saturation." <i>Automatica</i>, vol. 149, p. 110810, 2023.</li>
+      <li>A. Hegde, J. J. Aloor, and D. Ghose, "Bounded Distance-control for Multi-UAV Formation Safety and Preservation in Target-tracking Applications." <i>Proceedings of the Institution of Mechanical Engineers, Part G: Journal of Aerospace Engineering</i>, 2022.</li>
+      <li>A. Hegde and D. Ghose, "Multi-quadrotor Distributed Load Transportation for Autonomous Agriculture Spraying Operations." <i>Journal of Guidance, Control, and Dynamics</i>, vol. 45, no. 5, pp. 944–951, 2022.</li>
+      <li>A. Hegde and D. Ghose, "Multi-UAV Collaborative Transportation of Payloads With Obstacle Avoidance." <i>IEEE Control Systems Letters</i>, vol. 6, pp. 926–931, 2022.</li>
+    </ol>
+  </div>
+
+  <div class="acad-block">
+    <h3>Publications — Conferences</h3>
+    <ol>
+      <li>A. Hegde and D. Ghose, "Collaborative Guidance of UAV-Transported Semi-Flexible Payloads in Environments with Obstacles." 60th IEEE Conference on Decision and Control (CDC), 2021, pp. 490–495.</li>
+      <li>A. Hegde and D. Ghose, "Multi-UAV Distributed Control for Load Transportation in Precision Agriculture." AIAA SciTech Forum, 2020.</li>
+    </ol>
+  </div>
+
+  <div class="acad-block">
+    <h3>Peer review</h3>
+    <ul>
+      <li>Reviewer for IEEE Transactions and Letters journals: IEEE L-CSS, IEEE TAES, IEEE ITS</li>
+      <li>Reviewer for IEEE conferences: IEEE CCTA, IEEE CDC, IEEE ACC</li>
+      <li>Reviewer for IFAC journal and symposium: <i>Automatica</i>, and the IFAC Symposium on Automatic Control in Aerospace (2022)</li>
+    </ul>
+  </div>
+
+  <div class="acad-block">
+    <h3>Research</h3>
+    <p style="font-size:14.5px; margin: 0 0 10px;"><b>Research Assistant</b>, University of Michigan, Ann Arbor (2011)</p>
+    <ul>
+      <li>Optimized roll stability controllers for a vehicle in CarSim and MATLAB/Simulink for a double-lane change maneuver.</li>
+      <li>Used Pareto analysis to balance competing roll stability and track-following objectives.</li>
+    </ul>
+  </div>
+
+  <div class="acad-block">
+    <h3>Teaching and training</h3>
+    <p style="font-size:14.5px; margin: 0 0 10px;"><b>Teaching Assistant, Mathematical Methods for Aerospace Engineers</b> (2022), IISc Bengaluru</p>
+    <p style="font-size:14.5px; margin: 16px 0 10px;"><b>Trainer, Guidance of Autonomous Vehicles</b> (2019), IISc Bengaluru</p>
+    <ul>
+      <li>Led programming sessions for Bharat Electronics Ltd. employees on mathematical modeling of dynamic systems in MATLAB and on implementing guidance and navigation algorithms for autonomous vehicles.</li>
+    </ul>
+  </div>
+
+  <div class="acad-block">
+    <h3>Student leadership</h3>
+    <ul>
+      <li><b>Chair, IEEE Student Branch</b> (2021–22) — Indian Institute of Science. Organized technical, professional, and networking programs; served as liaison to the IEEE-Bangalore Section.</li>
+      <li><b>President, IEEE-HKN Mu-Xi Chapter</b> (2020–22) — Indian Institute of Science. Led professional and networking activities and member inductions for the Mu-Xi chapter of the IEEE Eta Kappa Nu (HKN) academic honor society.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>Aditya Hegde — hegdem.aditya@gmail.com — <a href="https://www.linkedin.com/in/dr-aditya-hegde" target="_blank" rel="noopener">LinkedIn</a> — <a href="https://github.com/aadih88" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+
+<script>
+  (function () {
+    var bar = document.getElementById('progressBar');
+    function onScroll() {
+      var doc = document.documentElement;
+      var scrollable = doc.scrollHeight - doc.clientHeight;
+      var pct = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
+    var sections = links.map(function (a) {
+      return document.getElementById(a.getAttribute('data-section'));
+    });
+    function setActive() {
+      var pos = window.scrollY + 70;
+      var current = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i].offsetTop <= pos) current = sections[i];
+      }
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('data-section') === (current && current.id));
+      });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  })();
+</script>
+
+</body>
+</html>

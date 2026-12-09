@@ -1,0 +1,83 @@
+---
+title: "ClearFlight"
+order: "02"
+date_start: 2026-10-01
+date_end:
+date: 2026-10-01
+tag: "Live app"
+tag_class: "live"
+dek: 'An LLM tool that turns DGCA drone-certification clauses into a filterable traceability matrix. <a href="https://clearflight-matrix.streamlit.app/" target="_blank" rel="noopener">Open the live app →</a>'
+repo: "https://github.com/aadih88/clearflight-matrix"
+---
+<!--
+FLAGGED FOR YOU: this content below describes a finished, deployed, validated
+app (17 rows reviewed, 6 fixed, live). You told me the project started
+Oct 2026 and is currently in Discovery with interviews ongoing. Those can't
+both be true — confirm which is accurate and I'll fix the content to match
+before this goes live.
+-->
+<div class="case-block">Problem</div>
+<p>Certification clauses are dense regulatory text. Engineers need to trace which requirement maps to which design element — get it wrong once and the cost is a failed audit, not a bug report.</p>
+
+<div class="case-block">Discovery</div>
+<ul>
+  <li>Scoped the tool with discovery interviews with engineers at two drone companies, rather than guessing at the schema.</li>
+</ul>
+
+<div class="case-block">Build and validation</div>
+<ul>
+  <li>Built and deployed the LLM pipeline that extracts clauses into structured, filterable rows.</li>
+  <li>Reviewed all 17 rows against source text myself; 6 were flagged as wrong or ambiguous. Converted each failure into a schema constraint, a validator, or a prompt rule.</li>
+</ul>
+
+<div class="diagram-frame">
+      <figure>
+        <svg viewBox="0 0 380 340" role="img" aria-label="ClearFlight loop: clause text goes through LLM extraction into a structured row, which a human reviews against the source; a pass goes to the matrix, a fail becomes a constraint, validator, or prompt rule that feeds back into extraction.">
+          <defs>
+            <marker id="arrC" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">
+
+            <rect x="110" y="10" width="160" height="36" rx="3" fill="none" stroke="currentColor"/>
+            <text x="190" y="32" text-anchor="middle">clause text</text>
+            <line x1="190" y1="46" x2="190" y2="66" stroke="currentColor" marker-end="url(#arrC)"/>
+
+            <rect x="100" y="68" width="180" height="38" rx="3" fill="var(--signal-soft)" stroke="var(--signal)"/>
+            <text x="190" y="91" text-anchor="middle" fill="var(--signal)" font-weight="500">LLM extraction</text>
+            <line x1="190" y1="106" x2="190" y2="126" stroke="currentColor" marker-end="url(#arrC)"/>
+
+            <rect x="110" y="128" width="160" height="36" rx="3" fill="none" stroke="currentColor"/>
+            <text x="190" y="150" text-anchor="middle">structured row</text>
+            <line x1="190" y1="164" x2="190" y2="184" stroke="currentColor" marker-end="url(#arrC)"/>
+
+            <!-- decision diamond -->
+            <polygon points="190,186 250,220 190,254 130,220" fill="none" stroke="currentColor"/>
+            <text x="190" y="216" text-anchor="middle" font-size="10">human review</text>
+            <text x="190" y="229" text-anchor="middle" font-size="9" fill="var(--muted)">vs. source</text>
+
+            <!-- pass -->
+            <line x1="250" y1="220" x2="265" y2="220" stroke="currentColor" marker-end="url(#arrC)"/>
+            <text x="312" y="195" text-anchor="middle" font-size="10">pass</text>
+            <rect x="265" y="203" width="95" height="34" rx="3" fill="none" stroke="currentColor"/>
+            <text x="312" y="224" text-anchor="middle">matrix</text>
+
+            <!-- fail / correction -->
+            <line x1="190" y1="254" x2="190" y2="278" stroke="var(--correct)" marker-end="url(#arrC)"/>
+            <text x="225" y="270" text-anchor="start" font-size="10" fill="var(--correct)">fail — 6 of 17</text>
+            <rect x="90" y="280" width="200" height="44" rx="3" fill="none" stroke="var(--correct)"/>
+            <text x="190" y="298" text-anchor="middle" font-size="10" fill="var(--correct)">constraint · validator</text>
+            <text x="190" y="311" text-anchor="middle" font-size="10" fill="var(--correct)">or prompt rule</text>
+
+            <!-- loop back -->
+            <path d="M90,302 C 20,302 20,87 100,87" fill="none" stroke="var(--correct)" stroke-dasharray="3 3" marker-end="url(#arrC)"/>
+          </g>
+        </svg>
+      </figure>
+      <figcaption>The loop that hardened the pipeline: a failed row doesn't just get corrected once — it becomes a rule that extraction obeys from then on.</figcaption>
+    </div>
+
+<div class="case-block" style="margin-top:28px;">Launch and metrics</div>
+<div class="outcome-strip">Live, working app — anyone can open it and query the matrix directly.</div>
+<p style="margin-top:16px; font-size:13.5px;"><a href="https://github.com/aadih88/clearflight-matrix" target="_blank" rel="noopener">View the repo on GitHub →</a></p>

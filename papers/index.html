@@ -1,0 +1,19 @@
+---
+layout: default
+title: Paper reviews
+description: Reviews of papers across controls, robotics, and AI — what they claim, what holds up, what I'd build on.
+---
+{% if site.reviews.size > 0 %}
+<section class="wrap list-section">
+  <h1 class="section-title">Paper reviews</h1>
+  <div class="post-list">
+    {% for review in site.reviews %}
+    <a class="post-list-item" href="{{ review.url | relative_url }}">
+      <span class="post-list-date">{{ review.date | date: "%b %Y" }}</span>
+      <span class="post-list-title">{{ review.title }}</span>
+      {% if review.summary %}<span class="post-list-summary">{{ review.summary }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

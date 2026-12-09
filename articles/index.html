@@ -1,0 +1,43 @@
+---
+layout: default
+title: Articles
+description: Technical and product writing across AI systems, evaluation, and building.
+---
+{% if site.posts.size > 0 %}
+<section class="wrap list-section">
+  <h1 class="section-title">Articles</h1>
+
+  {% assign technical = site.posts | where: "category", "technical" %}
+  {% assign product = site.posts | where: "category", "product" %}
+
+  {% if technical.size > 0 %}
+  <div style="margin-top:44px;">
+    <h3 style="font-family: var(--font-body); font-weight: 600; font-size: 17px; margin-bottom: 0;">Technical</h3>
+    <div class="post-list">
+      {% for post in technical %}
+      <a class="post-list-item" href="{{ post.url | relative_url }}">
+        <span class="post-list-date">{{ post.date | date: "%b %Y" }}</span>
+        <span class="post-list-title">{{ post.title }}</span>
+        {% if post.summary %}<span class="post-list-summary">{{ post.summary }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if product.size > 0 %}
+  <div style="margin-top:56px;">
+    <h3 style="font-family: var(--font-body); font-weight: 600; font-size: 17px; margin-bottom: 0;">Product</h3>
+    <div class="post-list">
+      {% for post in product %}
+      <a class="post-list-item" href="{{ post.url | relative_url }}">
+        <span class="post-list-date">{{ post.date | date: "%b %Y" }}</span>
+        <span class="post-list-title">{{ post.title }}</span>
+        {% if post.summary %}<span class="post-list-summary">{{ post.summary }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

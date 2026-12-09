@@ -1,0 +1,19 @@
+<nav class="topnav" aria-label="Site navigation">
+  <div class="topnav-inner">
+    <a href="{{ '/' | relative_url }}" class="brand">ADITYA<span class="dot">·</span>HEGDE</a>
+    <div class="navlinks" id="navlinks">
+      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Home</a>
+      {% if site.products.size > 0 %}<a href="{{ '/products/' | relative_url }}" {% if page.url contains '/products/' %}class="active"{% endif %}>Products</a>{% endif %}
+      {% if site.case_studies.size > 0 %}<a href="{{ '/case-studies/' | relative_url }}" {% if page.url contains '/case-studies/' %}class="active"{% endif %}>Case Studies</a>{% endif %}
+      <a href="{{ '/experience/' | relative_url }}" {% if page.url contains '/experience/' %}class="active"{% endif %}>Experience</a>
+      <a href="{{ '/patents/' | relative_url }}" {% if page.url contains '/patents/' %}class="active"{% endif %}>Patents</a>
+      <a href="{{ '/academic/' | relative_url }}" {% if page.url contains '/academic/' %}class="active"{% endif %}>Academic and Teaching</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/articles/' | relative_url }}" {% if page.url contains '/articles/' %}class="active"{% endif %}>Articles</a>{% endif %}
+      {% if site.reviews.size > 0 %}<a href="{{ '/papers/' | relative_url }}" {% if page.url contains '/papers/' %}class="active"{% endif %}>Papers</a>{% endif %}
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
+      <span id="themeToggleLabel">DARK</span>
+    </button>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</nav>

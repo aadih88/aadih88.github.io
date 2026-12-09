@@ -1,0 +1,40 @@
+<script>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById('themeToggle');
+    var label = document.getElementById('themeToggleLabel');
+    var stored = localStorage.getItem('theme');
+    function apply(theme) {
+      if (theme === 'light' || theme === 'dark') {
+        root.setAttribute('data-theme', theme);
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var effective = theme || (systemDark ? 'dark' : 'light');
+      label.textContent = effective === 'dark' ? 'LIGHT' : 'DARK';
+    }
+    apply(stored);
+    toggle.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var effective = current || (systemDark ? 'dark' : 'light');
+      var next = effective === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      apply(next);
+    });
+  })();
+
+  (function () {
+    var bar = document.getElementById('progressBar');
+    if (!bar) return;
+    function onScroll() {
+      var doc = document.documentElement;
+      var scrollable = doc.scrollHeight - doc.clientHeight;
+      var pct = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>

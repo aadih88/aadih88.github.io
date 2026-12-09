@@ -1,0 +1,19 @@
+---
+layout: default
+title: Case studies
+description: Deeper, categorized case studies across automotive, aerospace, and healthcare AI.
+---
+{% if site.case_studies.size > 0 %}
+<section class="wrap list-section">
+  <h1 class="section-title">Case studies</h1>
+  <div class="post-list">
+    {% for item in site.case_studies %}
+    <a class="post-list-item" href="{{ item.url | relative_url }}">
+      <span class="post-list-date">{{ item.date | date: "%b %Y" }}</span>
+      <span class="post-list-title">{{ item.title }}</span>
+      {% if item.summary %}<span class="post-list-summary">{{ item.summary }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

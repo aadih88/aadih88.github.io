@@ -1,0 +1,47 @@
+title: Aditya Hegde
+description: Product manager for AI systems — products built, work experience, and writing across automotive, aerospace, and healthcare AI.
+url: "https://aadih88.github.io"
+
+# Paste any normal YouTube URL here (youtube.com/watch?v=... or youtu.be/...)
+# to show the "in motion" video in the hero. Leave blank for no video section.
+intro_video: ""
+
+markdown: kramdown
+permalink: /articles/:year/:month/:day/:title/
+
+collections:
+  reviews:
+    output: true
+    permalink: /papers/:title/
+  products:
+    output: true
+    permalink: /products/:title/
+  case_studies:
+    output: true
+    permalink: /case-studies/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: reviews
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: products
+    values:
+      layout: product
+  - scope:
+      path: ""
+      type: case_studies
+    values:
+      layout: post

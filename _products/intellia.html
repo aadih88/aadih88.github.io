@@ -1,0 +1,98 @@
+---
+title: "Intellia"
+order: "01"
+date_start: 2024-04-01
+date_end: 2026-07-01
+date: 2026-07-01
+tag: "Confidential engagement"
+tag_class: "pattern"
+dek: "A GenAI product for turning scattered market intelligence into answers analysts could trust — taken from requirements to production."
+---
+<div class="case-block">Background</div>
+<p>Part of a GenAI competitive-intelligence platform for pharma CI analysts, who were tracking a growing number of indications across multiple clients. Manual sourcing of intelligence consumed nearly a third of the workday, leaving little room for research, curation, and reporting — and pushed workdays later into client-call hours. Owned end-to-end, leading a full-stack team, a domain expert, and 2 AI engineers.</p>
+
+<div class="case-block">Problem</div>
+<p>Users needed one trustworthy answer that often lived across two different kinds of data — structured records and unstructured documents — and "trustworthy" had no agreed definition yet. Early feedback was "this feels off," with no way to say why.</p>
+
+<div class="case-block">Users</div>
+<p>Analysts who needed a single answer they could act on without double-checking it themselves, and the cross-functional stakeholders — engineering, business — who needed requirements turned into concrete architecture decisions, not just a wish list.</p>
+
+<div class="case-block">Discovery</div>
+<p>Scope came out of a cross-functional loop translating business requirements into architecture decisions — which data sources actually needed to be combined, and where "feels off" was really a routing problem in disguise.</p>
+
+<div class="case-block">Build and validation</div>
+<ul>
+  <li>Led delivery of an agentic retrieval system that routed each query to the right mix of data sources and search strategies, rather than forcing every question through one path — metadata-filter routing and adjacent-slide context fixed vague queries like "latest on drug X."</li>
+  <li>Built a 189-question evaluation set — routing accuracy, fact/entity recall, LLM-as-judge, expert-checked — that turned "feels off" into a specific, fixable number: quality rose from ~2.5–3 to 3.7–3.8 out of 5, giving the client written proof instead of an impression.</li>
+</ul>
+
+<div class="diagram-frame">
+  <figure>
+    <svg viewBox="0 0 460 300" role="img" aria-label="Retrieval pipeline: a query enters a router, which sends it to structured retrieval, unstructured retrieval, or both; results merge and rank into an answer. An evaluation framework sits beside the pipeline, sampling both the router and the merged answer, and feeds flagged cases back into the router.">
+      <defs>
+        <marker id="arrI" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">
+
+        <!-- Query -->
+        <rect x="150" y="10" width="120" height="34" rx="3" fill="none" stroke="currentColor"/>
+        <text x="210" y="31" text-anchor="middle">query in</text>
+        <line x1="210" y1="44" x2="210" y2="68" stroke="currentColor" marker-end="url(#arrI)"/>
+
+        <!-- Router (the one highlighted step) -->
+        <rect x="140" y="68" width="140" height="38" rx="3" fill="var(--signal-soft)" stroke="var(--signal)"/>
+        <text x="210" y="91" text-anchor="middle" fill="var(--signal)" font-weight="500">router</text>
+
+        <!-- fan-out: router -> junction -> three sources -->
+        <line x1="210" y1="106" x2="210" y2="122" stroke="currentColor"/>
+        <circle cx="210" cy="122" r="2.5" fill="currentColor"/>
+        <line x1="210" y1="122" x2="90" y2="142" stroke="currentColor" marker-end="url(#arrI)"/>
+        <line x1="210" y1="122" x2="210" y2="142" stroke="currentColor" marker-end="url(#arrI)"/>
+        <line x1="210" y1="122" x2="330" y2="142" stroke="currentColor" marker-end="url(#arrI)"/>
+
+        <!-- Structured / both / unstructured -->
+        <rect x="20" y="142" width="140" height="40" rx="3" fill="none" stroke="currentColor"/>
+        <text x="90" y="160" text-anchor="middle">structured</text>
+        <text x="90" y="174" text-anchor="middle" fill="var(--muted)" font-size="9.5">records</text>
+
+        <rect x="170" y="142" width="80" height="40" rx="3" fill="none" stroke="currentColor" stroke-dasharray="2 3"/>
+        <text x="210" y="166" text-anchor="middle" fill="var(--muted)" font-size="9.5">both</text>
+
+        <rect x="260" y="142" width="140" height="40" rx="3" fill="none" stroke="currentColor"/>
+        <text x="330" y="160" text-anchor="middle">unstructured</text>
+        <text x="330" y="174" text-anchor="middle" fill="var(--muted)" font-size="9.5">documents</text>
+
+        <!-- fan-in: three sources -> junction -> merge -->
+        <line x1="90" y1="182" x2="210" y2="204" stroke="currentColor"/>
+        <line x1="210" y1="182" x2="210" y2="204" stroke="currentColor"/>
+        <line x1="330" y1="182" x2="210" y2="204" stroke="currentColor"/>
+        <circle cx="210" cy="204" r="2.5" fill="currentColor"/>
+        <line x1="210" y1="204" x2="210" y2="222" stroke="currentColor" marker-end="url(#arrI)"/>
+
+        <!-- Merge / rank -->
+        <rect x="140" y="222" width="140" height="38" rx="3" fill="none" stroke="currentColor"/>
+        <text x="210" y="245" text-anchor="middle">merge · rank</text>
+        <line x1="210" y1="260" x2="210" y2="278" stroke="currentColor" marker-end="url(#arrI)"/>
+
+        <!-- Answer -->
+        <text x="210" y="292" text-anchor="middle" font-weight="500">answer out</text>
+
+        <!-- Eval framework: samples router and merge, feeds back into router -->
+        <rect x="410" y="68" width="50" height="192" rx="3" fill="none" stroke="currentColor" stroke-dasharray="2 3"/>
+        <text x="435" y="156" text-anchor="middle">eval</text>
+        <text x="435" y="170" text-anchor="middle" font-size="9">189 Qs</text>
+
+        <line x1="280" y1="87" x2="410" y2="87" stroke="currentColor" marker-end="url(#arrI)"/>
+        <line x1="280" y1="241" x2="410" y2="241" stroke="currentColor" marker-end="url(#arrI)"/>
+
+        <polyline points="435,68 435,50 250,50 250,68" fill="none" stroke="var(--correct)" stroke-dasharray="3 3" marker-end="url(#arrI)"/>
+      </g>
+    </svg>
+  </figure>
+  <figcaption>The retrieval pipeline. The evaluation framework samples both the router and the merged answer, feeding flagged cases back into the router — the loop that replaced subjective QA.</figcaption>
+</div>
+
+<div class="case-block" style="margin-top:28px;">Launch and metrics</div>
+<div class="outcome-strip">Shipped to production: the proof-of-concept replaced three separate tools analysts had stitched together themselves, and the client's response to it won a place in the bid for a 2,000-user enterprise platform — later awarded at over $1M, the largest project of its kind. A 67% reduction in alert-curation time, a 50% cut in research-and-compilation time through AI search, and up to 50% improvement in overall analyst efficiency. The evaluation framework became the team's standing quality bar, not a one-off audit.</div>

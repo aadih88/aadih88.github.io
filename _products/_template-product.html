@@ -1,0 +1,79 @@
+---
+title: "Product name — replace this"
+order: "03"
+tag: "Confidential engagement"
+tag_class: "pattern"
+dek: "One or two sentences: what it is, in plain terms."
+date_start: 2026-01-01
+date_end:
+date: 2026-01-01
+---
+
+<!--
+HOW THIS WORKS
+- The leading underscore keeps this out of the built site (same convention as
+  the other templates) — it will never appear on /products/ as-is.
+- To publish a real product page: copy this file into _products/, rename it
+  (no underscore), fill it in, delete this comment block.
+- order: display order on /products/. Not meaningful anywhere else.
+- tag / tag_class: the one-word status chip next to the title. Use whatever's
+  true — "Confidential engagement" + pattern, "Live app" + live, or
+  "In progress" + pattern for something still underway.
+- date_start / date_end: the real range. Leave date_end blank if it's still
+  ongoing — the layout shows "ongoing" instead of a second date.
+- date: used only to sort this into the homepage's "Active now" feed. Set it
+  to date_end if the work is finished, or date_start if it's still ongoing —
+  that way an active product reads as more recent than a finished one, which
+  is usually the truth.
+- repo: optional field, add it only if there's a real public repo to link.
+  Leave it out entirely for anything confidential or proprietary.
+
+THE SECTIONS
+Follow the order below, but only write what you've actually reached. A
+product you're still in the middle of should just stop after its current
+stage — don't pad out the rest with guesses at what comes next. Each section
+is a real PM artifact, not a diary entry: write what you'd defend in a
+review, not what it felt like.
+
+1. BACKGROUND — the context someone needs before any of this makes sense:
+   the market, the team, why this was worth solving. Keep it abstract
+   wherever the real names are confidential.
+2. PROBLEM — the specific thing that was broken or missing, stated concretely
+   enough that a stranger could repeat it back to you correctly.
+3. USERS — who, specifically. What they needed, what they were doing
+   instead, and why that didn't work. An account of real people, not a
+   persona template.
+4. DISCOVERY — how you found out what to build: interviews, data, shadowing,
+   whatever you actually did. This is what justifies every choice that
+   follows it.
+5. BUILD AND VALIDATION — what got built, the real trade-offs, and how you
+   knew it was good enough — the eval framework, the test plan, whatever
+   turned "it works" into a measurable claim instead of a feeling. If there's
+   a diagram, it belongs here, next to the mechanism it's explaining.
+
+DIAGRAMS — standard across every page on the site (products, articles, case
+studies, papers), not just here: wrap it in a plain `<div class="diagram-frame">`
+with a `<figure>` + `<svg>` + `<figcaption>` inside, exactly like the two
+existing product pages. That one shared CSS rule caps every diagram at the
+same width and centers it — don't fight it with inline widths or wrapper
+grids; the standard size is deliberate, not a placeholder.
+6. LAUNCH AND METRICS — what shipped, to whom, and the real numbers:
+   adoption, outcome, what changed because this existed.
+-->
+
+<div class="case-block">Background</div>
+<p>[Context: company, market, why this mattered.]</p>
+
+<div class="case-block">Problem</div>
+<p>[The specific problem, stated concretely.]</p>
+
+<div class="case-block">Users</div>
+<p>[Who, what they needed, why existing approaches fell short.]</p>
+
+<div class="case-block">Discovery</div>
+<p>[How you scoped it — interviews, data, stakeholder input.]</p>
+
+<div class="case-block">Build and validation</div>
+<p>[What was built; the eval framework / how quality was verified.]</p>
+
+<div class="outcome-strip">[Launch and metrics: what shipped, adoption, outcome numbers.]</div>

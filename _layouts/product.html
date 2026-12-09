@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="product-page">
+  <div class="wrap">
+    <a href="{{ '/products/' | relative_url }}" class="back-link">← Back to Products</a>
+    <div class="case-head">
+      <h1 class="section-title">{{ page.title }}</h1>
+      {% if page.tag %}<span class="case-tag {{ page.tag_class | default: 'pattern' }}">{{ page.tag }}</span>{% endif %}
+    </div>
+    {% if page.dek %}<p class="case-dek">{{ page.dek }}</p>{% endif %}
+    {% if page.date_start %}
+    <div class="date-range">{{ page.date_start | date: "%b %Y" }} – {% if page.date_end %}{{ page.date_end | date: "%b %Y" }}{% else %}ongoing{% endif %}</div>
+    {% endif %}
+
+    {{ content }}
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+layout: default
+title: Products
+description: Products shipped end to end — the problem, what I built, and the outcome.
+---
+{% if site.products.size > 0 %}
+<section class="wrap list-section">
+  <h1 class="section-title">Products built</h1>
+  {% assign items = site.products | sort: "order" %}
+  <div class="post-list">
+    {% for item in items %}
+    <a class="post-list-item" href="{{ item.url | relative_url }}">
+      <span class="post-list-date">{{ item.order }}</span>
+      <span class="post-list-title">{{ item.title }}{% if item.tag %} <span class="case-tag {{ item.tag_class | default: 'pattern' }}" style="margin-left:10px; vertical-align:2px;">{{ item.tag }}</span>{% endif %}</span>
+      {% if item.dek %}<span class="post-list-summary">{{ item.dek | strip_html }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

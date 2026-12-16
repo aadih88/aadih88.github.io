@@ -6,6 +6,15 @@ url: "https://aadih88.github.io"
 # to show the "in motion" video in the hero. Leave blank for no video section.
 intro_video: ""
 
+# URL to a photo hosted elsewhere (not in this repo — it's public, don't commit
+# personal images/files to it). Shows a framed photo in the hero once set.
+profile_photo: ""
+
+# URL to a resume PDF hosted elsewhere (same reasoning as profile_photo — this
+# repo is public, a resume with your phone number on it shouldn't live in git
+# history). Shows a "Download resume" button in the hero once set.
+resume_url: ""
+
 markdown: kramdown
 permalink: /articles/:year/:month/:day/:title/
 

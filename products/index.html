@@ -12,7 +12,16 @@ description: Products shipped end to end — the problem, what I built, and the 
     <a class="post-list-item" href="{{ item.url | relative_url }}">
       <span class="post-list-date">{{ item.order }}</span>
       <span class="post-list-title">{{ item.title }}{% if item.tag %} <span class="case-tag {{ item.tag_class | default: 'pattern' }}" style="margin-left:10px; vertical-align:2px;">{{ item.tag }}</span>{% endif %}</span>
-      {% if item.dek %}<span class="post-list-summary">{{ item.dek | strip_html }}</span>{% endif %}
+      {% if item.dek %}
+        {% assign dek_text = item.dek | strip_html %}
+        {% assign dek_parts = dek_text | split: "Solution:" %}
+        {% if dek_parts[1] %}
+          <span class="post-list-summary"><span class="dek-label">Problem:</span>{{ dek_parts[0] | remove_first: "Problem:" }}</span>
+          <span class="post-list-summary dek-solution"><span class="dek-label">Solution:</span>{{ dek_parts[1] }}</span>
+        {% else %}
+          <span class="post-list-summary">{{ dek_text }}</span>
+        {% endif %}
+      {% endif %}
     </a>
     {% endfor %}
   </div>

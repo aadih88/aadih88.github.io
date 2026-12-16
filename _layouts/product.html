@@ -8,7 +8,15 @@ layout: default
       <h1 class="section-title">{{ page.title }}</h1>
       {% if page.tag %}<span class="case-tag {{ page.tag_class | default: 'pattern' }}">{{ page.tag }}</span>{% endif %}
     </div>
-    {% if page.dek %}<p class="case-dek">{{ page.dek }}</p>{% endif %}
+    {% if page.dek %}
+      {% assign dek_parts = page.dek | split: "Solution:" %}
+      {% if dek_parts[1] %}
+        <p class="case-dek"><span class="dek-label">Problem:</span>{{ dek_parts[0] | remove_first: "Problem:" }}</p>
+        <p class="case-dek dek-solution"><span class="dek-label">Solution:</span>{{ dek_parts[1] }}</p>
+      {% else %}
+        <p class="case-dek">{{ page.dek }}</p>
+      {% endif %}
+    {% endif %}
     {% if page.date_start %}
     <div class="date-range">{{ page.date_start | date: "%b %Y" }} – {% if page.date_end %}{{ page.date_end | date: "%b %Y" }}{% else %}ongoing{% endif %}</div>
     {% endif %}

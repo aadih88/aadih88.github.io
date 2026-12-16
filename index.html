@@ -12,10 +12,14 @@ layout: default
     {% assign video_id = intro_video %}
   {% endif %}
 {% endif %}
+{% assign profile_photo = site.profile_photo | default: "" %}
+{% assign resume_url = site.resume_url | default: "" %}
+{% assign has_media = false %}
+{% if video_id != "" or profile_photo != "" %}{% assign has_media = true %}{% endif %}
 <header id="top" class="hero">
   <div class="scan-sweep" aria-hidden="true"></div>
   <div class="wrap">
-  <div class="hero-grid{% unless video_id != "" %} hero-grid-solo{% endunless %}">
+  <div class="hero-grid{% unless has_media %} hero-grid-solo{% endunless %}">
     <div class="hero-copy">
     <div class="name">Aditya <span class="last">Hegde</span></div>
     <div class="eyebrow-line">Product manager · Bengaluru, India</div>
@@ -26,17 +30,25 @@ layout: default
       <a class="pill" href="mailto:hegdem.aditya@gmail.com">hegdem.aditya@gmail.com</a>
       <a class="pill" href="https://www.linkedin.com/in/dr-aditya-hegde" target="_blank" rel="noopener">LinkedIn</a>
       <a class="pill" href="https://github.com/aadih88" target="_blank" rel="noopener">GitHub</a>
+      {% if resume_url != "" %}<a class="pill" href="{{ resume_url }}" target="_blank" rel="noopener">Download resume →</a>{% endif %}
       <a class="pill accent" href="https://clearflight-matrix.streamlit.app/" target="_blank" rel="noopener">ClearFlight — live app →</a>
     </div>
     </div>
-    {% if video_id != "" %}
+    {% if has_media %}
     <div class="hero-media">
+      {% if profile_photo != "" %}
+      <div class="photo-frame">
+        <img src="{{ profile_photo }}" alt="Aditya Hegde">
+      </div>
+      {% endif %}
+      {% if video_id != "" %}
       <div class="eyebrow" style="margin-bottom:12px;"><span>In motion</span></div>
       <div class="video-frame">
         <div class="video-embed">
           <iframe src="https://www.youtube.com/embed/{{ video_id }}" title="Aditya Hegde — across domains, on camera" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       </div>
+      {% endif %}
     </div>
     {% endif %}
   </div>
@@ -60,7 +72,14 @@ layout: default
         <span>{{ item.date | date: "%b %Y" }}</span>
       </div>
       <h3>{{ item.title }}</h3>
-      <p>{{ item.summary | default: item.dek | strip_html | truncatewords: 18 }}</p>
+      {% assign latest_text = item.summary | default: item.dek | strip_html %}
+      {% assign latest_parts = latest_text | split: "Solution:" %}
+      {% if latest_parts[1] %}
+        <p><span class="dek-label">Problem:</span>{{ latest_parts[0] | remove_first: "Problem:" | truncatewords: 30 }}</p>
+        <p class="dek-solution"><span class="dek-label">Solution:</span>{{ latest_parts[1] | truncatewords: 30 }}</p>
+      {% else %}
+        <p>{{ latest_text | truncatewords: 45 }}</p>
+      {% endif %}
     </a>
     {% endfor %}
   </div>

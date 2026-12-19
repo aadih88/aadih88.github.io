@@ -1,6 +1,6 @@
 ---
-title: "Couchbase Capella Vector Indexes - The Cost of Changing an Index"
-summary: "A product teardown of how a vector index gets changed over a product's life: a small hands-on test, where it breaks, two bets, and a diagram."
+title: "Couchbase: The Cost of Changing an Index"
+summary: "A teardown of how a vector index is changed over a product's life: a small test, where it breaks, two bets, a diagram."
 date: 2026-12-19
 ---
 
